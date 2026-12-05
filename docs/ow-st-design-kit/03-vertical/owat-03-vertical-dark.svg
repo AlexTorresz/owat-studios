@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="128" viewBox="0 0 140 128" fill="none">
+  <g transform="translate(38,8)">
+    <path d="M16 8H56V20H20V44H44L56 32V48L48 56H8V16Z" fill="#F2F0EA"/>
+    <path d="M24 24H30L34 36L38 26H42L46 36L50 24H56L49 44H44L40 34L36 44H31Z" fill="#B5F34D"/>
+  </g>
+  <text x="70" y="96" text-anchor="middle" fill="#F2F0EA" font-family="'Space Grotesk', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.5">O'WAT</text>
+  <text x="70" y="112" text-anchor="middle" fill="#B5F34D" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="9" letter-spacing="3.5">STUDIOS</text>
+</svg>
