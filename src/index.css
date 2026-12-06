@@ -12,10 +12,14 @@
   --space-4: 1rem;
   --radius-xs: 2px;
   --border-thin: 1px solid #2e3340;
+  --border-color: #2e3340;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+  --type-title: "Space Grotesk", sans-serif;
 }
 
 body {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-sans);
   font-optical-sizing: auto;
   font-style: normal;
 
@@ -29,5 +33,5 @@ body {
 }
 
 hr {
-  border-color: #2e3340;
+  border-color: var(--border-color);
 }
