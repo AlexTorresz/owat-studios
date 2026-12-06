@@ -1,17 +1,25 @@
+import comingSoon from "../assets/projects/coming-soon-back.png";
+
 type ProjectProps = {
-  href: string;
-  src: string;
-  title: string;
+  href?: string;
+  src?: string;
+  title?: string;
   alt?: string;
   icon?: string;
 };
 
-const Project = ({ href, src, alt, title, icon }: ProjectProps) => {
+const Project = ({
+  href,
+  src = comingSoon,
+  alt,
+  title = "Em breve",
+  icon = "timer",
+}: ProjectProps) => {
   return (
-    <div className="overflow-hidden bg-(--color-surface) border border-(--border-color) w-[27%] rounded-[10px]">
+    <div className="overflow-hidden bg-(--color-surface) border border-(--border-color) rounded-[10px]">
       <a className="group block overflow-hidden" href={href} target="_blank">
         <img
-          className="block h-50 w-full select-none object-cover transition duration-300 ease-out group-hover:scale-105 group-hover:opacity-70"
+          className="block h-55 w-full select-none object-cover transition duration-300 ease-out group-hover:scale-105 group-hover:opacity-70"
           src={src}
           alt={alt}
         />
@@ -21,15 +29,23 @@ const Project = ({ href, src, alt, title, icon }: ProjectProps) => {
           <div className="text-(--color-text-primary) font-bold text-[15px]">
             {title}
           </div>
-          <a
-            className="text-(--color-accent) text-[13px]"
-            href={href}
-            target="_blank"
-          >
-            ver projeto ↗
-          </a>
+          {href ? (
+            <a
+              className="text-(--color-accent) text-[13px]"
+              href={href}
+              target="_blank"
+            >
+              ver projeto ↗
+            </a>
+          ) : (
+            <span className="text-(--color-accent) text-[13px]">
+              Bem logo, mais projetos para você
+            </span>
+          )}
         </div>
-        <div>{icon}</div>
+        <span className="text-(--color-accent) material-symbols-outlined text-[28px]!">
+          {icon}
+        </span>
       </div>
     </div>
   );

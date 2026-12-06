@@ -10,28 +10,27 @@ const Projects = () => {
         OW // NOSSOS MELHORES E MAIS RECENTES PROJETOS — HOSPEDADOS E COM
         REPOSITÓRIO
       </Paragraph>
-      <h1 className="tracking-widest italic text-(--color-text-primary) font-sans mb-4 text-center uppercase text-[34px] font-bold">
+      <h1 className="tracking-widest italic text-(--color-text-primary) font-sans mb-6 text-center uppercase text-[34px] font-bold">
         REPOS & PROJECTS
       </h1>
-      <div className="flex justify-between items-center">
+      <div className="projects-grid grid grid-cols-6 gap-6">
         <Project
           title="Bulls Project"
           href="https://bulls.watstudios.com.br/"
           src={bulls}
           alt="Bulls Finance"
+          icon="finance"
         />
         <Project
           title="Prumo Two"
           href="https://prumo.watstudios.com.br/"
           src={prumo}
           alt="Prumo Two"
+          icon="balance"
         />
-        <Project
-          title="Bulls Project"
-          href="https://bulls.watstudios.com.br/"
-          src={bulls}
-          alt="Bulls Finance"
-        />
+        <Project />
+        <Project />
+        <Project />
       </div>
     </div>
   );
