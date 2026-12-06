@@ -6,6 +6,7 @@ type ProjectProps = {
   title?: string;
   alt?: string;
   icon?: string;
+  onOpen?: () => void;
 };
 
 const Project = ({
@@ -14,10 +15,11 @@ const Project = ({
   alt,
   title = "Em breve",
   icon = "timer",
+  onOpen,
 }: ProjectProps) => {
   return (
     <div className="overflow-hidden bg-(--color-surface) border border-(--border-color) rounded-[10px]">
-      <a className="group block overflow-hidden" href={href} target="_blank">
+      <a className="cursor-pointer group block overflow-hidden" onClick={onOpen} target="_blank">
         <img
           className="block h-55 w-full select-none object-cover transition duration-300 ease-out group-hover:scale-105 group-hover:opacity-70"
           src={src}
@@ -30,20 +32,18 @@ const Project = ({
             {title}
           </div>
           {href ? (
-            <a
-              className="text-(--color-accent) text-[13px]"
-              href={href}
-              target="_blank"
-            >
-              ver projeto ↗
-            </a>
+            onOpen && (
+              <button type="button" onClick={onOpen} className="cursor-pointer text-(--color-accent) text-[13px]">
+                ver detalhes ↗
+              </button>
+            )
           ) : (
             <span className="text-(--color-accent) text-[13px]">
               Bem logo, mais projetos para você
             </span>
           )}
         </div>
-        <span className="text-(--color-accent) material-symbols-outlined text-[28px]!">
+        <span className="select-none cursor-text text-(--color-accent) material-symbols-outlined text-[28px]!">
           {icon}
         </span>
       </div>

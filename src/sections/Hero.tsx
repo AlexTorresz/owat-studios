@@ -19,7 +19,7 @@ const Hero = () => {
               CONVENCIONAL.
             </div>
 
-            <Button className="font-sans font-cursor-pointer text-[12px]" type="submit">
+            <Button className="font-sans cursor-pointer text-[12px]" type="submit">
               <a href="#contact">ENTRAR EM CONTATO</a>
             </Button>
           </div>

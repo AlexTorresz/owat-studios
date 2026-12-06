@@ -4,7 +4,6 @@ import "./index.css";
 import Header from "./components/Header.tsx";
 import Hero from "./sections/Hero.tsx";
 import Projects from "./sections/Projects.tsx";
-import ProjectModal from "./components/ProjectModal.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -15,7 +14,6 @@ createRoot(document.getElementById("root")!).render(
       <hr />
       <Projects />
       <hr />
-      <ProjectModal />
     </div>
   </StrictMode>,
 );
