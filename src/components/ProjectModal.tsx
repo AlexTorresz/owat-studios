@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import Paragraph from "./Paragraph";
 
 type ProjectModalProps = {
@@ -9,6 +9,9 @@ type ProjectModalProps = {
   creationDate: string;
   repoUrl?: string;
   onClose: () => void;
+  frontend?: ReactNode;
+  api?: ReactNode;
+  database?: ReactNode;
 };
 
 export type { ProjectModalProps };
@@ -21,6 +24,9 @@ const ProjectModal = ({
   creationDate,
   repoUrl,
   onClose,
+  frontend,
+  api,
+  database,
 }: ProjectModalProps) => {
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -46,13 +52,15 @@ const ProjectModal = ({
     >
       <div className="w-[27%] bg-(--color-surface) border border-(--color-accent) p-8">
         <div className="flex justify-between items-center">
-          <Paragraph className="tracking-widest uppercase">OW // {title}</Paragraph>
+          <Paragraph className="tracking-widest uppercase">
+            OW // {title}
+          </Paragraph>
           <button
             type="button"
             onClick={onClose}
             className="tracking-widest font-mono text-[10px] border-(--border-color) border py-1.5 px-4 hover:cursor-pointer hover:border-white transition duration-80"
           >
-            FECHAR
+            FECHAR [X]
           </button>
         </div>
         <hr className="my-3" />
@@ -62,24 +70,43 @@ const ProjectModal = ({
         <div className="leading-[1.7] text-(--color-text-secondary) text-[.85rem] text-justify">
           {desc}
         </div>
-        <div className=" font-light leading-[1.7] bg-(--color-bg-deep) border border-(--border-color) p-3.5 font-mono text-(--color-text-primary) text-[.70rem] mt-4">
+        <hr className="my-4" />
+        <h2 className="text-[13px]">- Arquitetura e Tecnologias:</h2>
+        <div className=" font-light leading-[1.7] bg-(--color-bg-deep) border border-(--border-color) p-3.5 font-mono text-(--color-text-primary) text-[.70rem] mt-1.5">
+          <div>Frontend:</div>
+          <ul className="ml-2 mb-2">{frontend}</ul>
+          <div>API:</div>
+          <ul className="ml-2 mb-2">{api}</ul>
+          <div>Banco de Dados:</div>
+          <ul className="ml-2 mb-2">{database}</ul>
+        </div>
+        <h2 className="text-[13px] mt-4">- Status e Acesso:</h2>
+        <div className=" font-light leading-[1.7] bg-(--color-bg-deep) border border-(--border-color) p-3.5 font-mono text-(--color-text-primary) text-[.70rem] mt-1.5">
           <div>
             STATUS:{" "}
             {urlStatus === "OPERANTE" ? (
-              <span className="text-(--color-accent)">OPERANTE</span>
+              <span className="font-bold text-(--color-accent)">OPERANTE</span>
             ) : urlStatus === "RESTRITO" ? (
-              <span className="text-red-500">ACESSO RESTRITO</span>
+              <span className="font-bold text-red-500">ACESSO RESTRITO</span>
             ) : (
-              <span className="text-red-500">INOPERANTE</span>
+              <span className="font-bold text-red-500">INOPERANTE</span>
             )}
           </div>
           <div>
-            ACESSO: <span>{accessUrl}</span>
+            ACESSO:{" "}
+            <span>
+              {!accessUrl ? (
+                <span className="italic">Acesso indisponível</span>
+              ) : (
+                accessUrl
+              )}
+            </span>
           </div>
           <div>
             DATA DE CRIAÇÃO: <span>{creationDate}</span>
           </div>
         </div>
+        <hr className="my-4" />
         <div className="flex w-full justify-end mt-5 gap-2">
           <a
             href={!repoUrl ? "#" : repoUrl}

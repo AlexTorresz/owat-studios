@@ -19,7 +19,11 @@ const Project = ({
 }: ProjectProps) => {
   return (
     <div className="overflow-hidden bg-(--color-surface) border border-(--border-color) rounded-[10px]">
-      <a className="cursor-pointer group block overflow-hidden" onClick={onOpen} target="_blank">
+      <a
+        className="cursor-pointer group block overflow-hidden"
+        onClick={onOpen}
+        target="_blank"
+      >
         <img
           className="block h-55 w-full select-none object-cover transition duration-300 ease-out group-hover:scale-105 group-hover:opacity-70"
           src={src}
@@ -33,7 +37,11 @@ const Project = ({
           </div>
           {href ? (
             onOpen && (
-              <button type="button" onClick={onOpen} className="cursor-pointer text-(--color-accent) text-[13px]">
+              <button
+                type="button"
+                onClick={onOpen}
+                className="cursor-pointer text-(--color-accent) text-[13px]"
+              >
                 ver detalhes ↗
               </button>
             )
