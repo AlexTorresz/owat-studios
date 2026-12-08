@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from "react";
-import Paragraph from "./Paragraph";
+import Paragraph from "../Paragraph";
 
 type ProjectModalProps = {
   title: string;

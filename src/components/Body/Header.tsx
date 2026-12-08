@@ -1,4 +1,4 @@
-import hlogo from "../assets/horizontal-logo.svg";
+import hlogo from "../../assets/horizontal-logo.svg";
 
 const Header = () => {
   return (

@@ -27,25 +27,37 @@ body {
   color: var(--color-text-primary);
 }
 
-::selection {
-  background-color: var(--color-accent);
-  color: var(--color-bg);
+h1 {
+  font-size: 34px;
+  font-weight: bold;
+  font-family: "Inter", sans-serif;
+  font-style: italic;
+
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  color: var(--color-text-primary);
 }
 
 hr {
   border-color: var(--border-color);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 
 .projects-grid > * {
   grid-column: auto / span 2;
 }
 
-/* Última linha com 1 card */
 .projects-grid > :nth-child(3n + 1):last-child {
   grid-column: 3 / span 2;
 }
 
-/* Última linha com 2 cards */
 .projects-grid > :nth-child(3n + 1):nth-last-child(2) {
   grid-column: 2 / span 2;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
 }

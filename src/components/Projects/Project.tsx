@@ -1,4 +1,4 @@
-import comingSoon from "../assets/projects/coming-soon-back.png";
+import comingSoon from "../../assets/projects/coming-soon-back.png";
 
 type ProjectProps = {
   href?: string;

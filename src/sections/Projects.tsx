@@ -1,12 +1,12 @@
 import { useState } from "react";
 import Paragraph from "../components/Paragraph";
-import Project from "../components/Project";
+import Project from "../components/Projects/Project";
 import bulls from "../assets/projects/bulls-back.png";
 import prumo from "../assets/projects/prumo-back.png";
 import ProjectModal, {
   type ProjectModalProps,
-} from "../components/ProjectModal";
-import Technology from "../components/Technology";
+} from "../components/Projects/ProjectModal";
+import Technology from "../components/Projects/Technology";
 import {
   FaDatabase,
   FaFileExcel,
@@ -36,12 +36,12 @@ const Projects = () => {
   > | null>(null);
 
   return (
-    <div id="projects" className="py-5 w-[98%] flex flex-col m-auto">
+    <div id="projects" className="px-[2%] w-full flex flex-col m-auto">
       <Paragraph className="mb-4">
         OW // NOSSOS MELHORES E MAIS RECENTES PROJETOS — HOSPEDADOS E COM
         REPOSITÓRIO
       </Paragraph>
-      <h1 className="tracking-widest italic text-(--color-text-primary) font-sans mb-6 text-center uppercase text-[34px] font-bold">
+      <h1 className="mb-6 text-center">
         || REPOS & <span className="text-(--color-accent)">PROJECTS</span> ||
       </h1>
       <div className="projects-grid grid grid-cols-6 gap-6">
